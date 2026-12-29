@@ -5,6 +5,7 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import { frameBar } from "@/components/docs/panel";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Frame, FramePanel } from "@/components/ui/frame";
+import { ToolLogo } from "@/components/ui/tool-logo";
 import type { SetupOption } from "@/lib/mcp-setup";
 import { cn } from "@/lib/utils";
 
@@ -18,8 +19,9 @@ export function OptionTabs({ label, options }: { label: string; options: SetupOp
             <TabsTab
               key={option.id}
               value={option.id}
-              className="flex h-10 cursor-pointer items-center rounded-lg px-2.5 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground data-selected:text-foreground"
+              className="flex h-10 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground data-selected:text-foreground"
             >
+              <ToolLogo id={option.id} />
               {option.name}
             </TabsTab>
           ))}

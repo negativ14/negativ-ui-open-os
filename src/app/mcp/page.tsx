@@ -20,8 +20,8 @@ const prompt = `Set up the Negativ UI component registry in this project. Add "@
 
 const asks = [
   "Show me the components in the @negativ-ui registry",
-  "Add the @negativ-ui tabs to my settings page",
-  "Build a sign up form with the @negativ-ui button and switch",
+  "Add the @negativ-ui water chart to my dashboard",
+  "Show my weekly numbers with the @negativ-ui water chart",
 ];
 
 export default function McpPage() {

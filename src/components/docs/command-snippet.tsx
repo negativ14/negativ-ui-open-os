@@ -5,6 +5,7 @@ import { SegmentedControl, SegmentedControlItem } from "@ui-sdk/react/segmented-
 import { frameBar } from "@/components/docs/panel";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Frame, FramePanel } from "@/components/ui/frame";
+import { ToolLogo } from "@/components/ui/tool-logo";
 import { usePackageManager } from "@/lib/choices";
 import { packageManagers } from "@/lib/cli";
 import { cn } from "@/lib/utils";
@@ -29,8 +30,9 @@ export function CommandSnippet({ command }: { command: string }) {
             <SegmentedControlItem
               key={pm.id}
               value={pm.id}
-              className="flex h-full items-center rounded-lg px-2.5 font-mono text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground data-checked:text-foreground"
+              className="flex h-full items-center gap-1.5 rounded-lg px-2.5 font-mono text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground data-checked:text-foreground"
             >
+              <ToolLogo id={pm.id} />
               {pm.id}
             </SegmentedControlItem>
           ))}
