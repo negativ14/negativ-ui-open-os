@@ -1,0 +1,43 @@
+{
+  "name": "negativ-ui-open-os",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "pnpm registry:build && next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "registry:build": "shadcn build"
+  },
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.5.2",
+    "@hugeicons/react": "^1.1.11",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
+    "clsx": "^2.1.1",
+    "cuelume": "^0.2.10",
+    "motion": "^15.0.3",
+    "next": "16.5.3",
+    "next-themes": "^0.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.5",
+    "@types/node": "^24",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "dialkit": "^3.0.2",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "shadcn": "^4.24.1",
+    "shiki": "^4.8.3",
+    "tailwindcss": "4.3.5",
+    "typescript": "~6.0"
+  },
+  "packageManager": "pnpm@11.5.1"
+}

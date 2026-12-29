@@ -1,0 +1,14 @@
+allowBuilds:
+  sharp: true
+  unrs-resolver: false
+  esbuild: true
+  msw: false
+minimumReleaseAgeExclude:
+  - '@shikijs/core@4.8.3'
+  - '@shikijs/engine-javascript@4.8.3'
+  - '@shikijs/engine-oniguruma@4.8.3'
+  - '@shikijs/langs@4.8.3'
+  - '@shikijs/primitive@4.8.3'
+  - '@shikijs/themes@4.8.3'
+  - '@shikijs/types@4.8.3'
+  - shiki@4.8.3

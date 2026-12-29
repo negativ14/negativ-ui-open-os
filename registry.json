@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "negativ-ui",
+  "homepage": "https://github.com/negativ14/negativ-ui-open-os",
+  "items": [
+    {
+      "name": "water-chart",
+      "type": "registry:ui",
+      "title": "Water chart",
+      "description": "A bar chart of glass tubes filled with water, drawn in WebGL.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/water-chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/water-chart.tsx"
+        }
+      ]
+    }
+  ]
+}

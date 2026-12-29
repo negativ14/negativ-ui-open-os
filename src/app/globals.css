@@ -1,0 +1,508 @@
+@import "@ui-sdk/core/layer.css";
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+ * Negativ UI: design tokens
+ * Every color, size and motion value used in components comes from here.
+ * Brand: pitch black (#000) and pitch white (#fff). Neutrals for everything else.
+ * ------------------------------------------------------------------------- */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The library sidebar folded to its icon rail. The attribute is set before paint (root layout). */
+@custom-variant rail (&:where([data-sidebar="rail"] *));
+
+/* Static tokens (fonts, layout sizes, motion) */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Geist with -2% tracking everywhere */
+  --tracking-brand: -0.02em;
+
+  /* Premium blue: marks the top sponsor plan (Platinum). Per-theme shade below. */
+  --color-premium: var(--premium);
+
+  /* Corner radius scale: plain rounded corners, never squircles. */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+
+  /* Layout: every page, the navbar and the footer share one 1440px column. */
+  --container-page: 90rem;
+  --container-hero: 62.5rem;
+  --spacing-topbar: 3.5rem;
+
+  /* Motion: one strong ease-out for everything. Every sound strikes at once
+     and fades, so every curve is front-loaded the same way: the change is
+     felt immediately and settles smoothly. */
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Panels that slide (the library sidebar): quick off the mark, soft landing,
+     and no long tail, so the last pixel never crawls. */
+  --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  /* Every transition is short, on one gentle ease-out with no long tail. */
+  --duration-open: 150ms;
+  --duration-close: 120ms;
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* A move: gentle ease-out, no long tail, so the hero text never crawls its
+     last pixel after it lands. */
+  --animate-fade-in: fade-in 0.2s var(--ease-out-quint) both;
+  /* "What we make" illustrations: a sheen of white light crosses the focal
+     piece, then rests, and goes again. */
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --animate-shimmer-sweep: shimmer-sweep 4s var(--ease-in-out-smooth) infinite;
+
+  @keyframes shimmer-sweep {
+    0% {
+      transform: translateX(0);
+    }
+    60%,
+    100% {
+      transform: translateX(var(--sweep-to, 120px));
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* Semantic color tokens → utilities like bg-background, text-muted-foreground */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-popover: var(--popover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-hover: var(--border-hover);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --color-band: var(--band);
+  --color-divider: var(--divider);
+}
+
+:root {
+  /* The light page is plain white; cards sit on it in neutral-100. */
+  --background: var(--color-white);
+  --foreground: var(--color-black);
+  --surface: var(--color-neutral-100);
+  --popover: var(--background);
+  --muted: var(--color-neutral-100);
+  /* A step darker than neutral-500, which is too faint on the neutral-100 cards. */
+  --muted-foreground: oklch(0.5 0 0);
+  --border: var(--color-neutral-200);
+  --border-strong: var(--color-neutral-300);
+  /* Hover outline: two steps darker than --border, never black */
+  /* Hover edge: one gentle step darker than --border, never a near-black outline. */
+  --border-hover: var(--border-strong);
+  /* Primary colour: the brand blue, the same in both themes. */
+  --accent: #2563eb;
+  --premium: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-foreground: var(--color-white);
+  --ring: var(--color-neutral-400);
+  /* Landing: grey bands (hero, footer) and the straight lines where those bands end. */
+  --band: #f5f5f5;
+  --divider: #dcdcdc;
+  --divider-light: #fff;
+  --brand-gradient: linear-gradient(155deg, #38bdf8 6%, #2563eb 52%, #1d4ed8 96%);
+}
+
+/* Dark mode: neutral-950 page, neutral-900 popups, neutral-800 cards. Borders sit one step
+   lighter than the cards so outlines stay visible on them. */
+.dark {
+  --background: var(--color-neutral-950);
+  --foreground: var(--color-white);
+  --surface: var(--color-neutral-800);
+  --popover: var(--color-neutral-900);
+  --muted: var(--color-neutral-800);
+  --muted-foreground: var(--color-neutral-400);
+  --border: var(--color-neutral-700);
+  --border-strong: var(--color-neutral-600);
+  /* Hover edge: one gentle step lighter than --border, never a near-white outline. */
+  --border-hover: var(--color-neutral-600);
+  --accent: #2563eb;
+  --premium: #5494f8; /* 5:1 on cards, only used for text */
+  --accent-hover: #60a5fa;
+  --accent-foreground: var(--color-white);
+  --ring: var(--color-neutral-500);
+  --band: #262626;
+  --divider: #404040;
+  --divider-light: #000;
+  --brand-gradient: linear-gradient(155deg, #7dd3fc 6%, #60a5fa 52%, #3b82f6 96%);
+}
+
+@layer base {
+  /* "Explore pricing" and other in-page links glide instead of jumping. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  /* No rubber-banding past the page's ends: it drags the pinned navbar and
+     sidebar along. Phones keep it, with pull to refresh. */
+  @media (width >= 64rem) {
+    html {
+      overscroll-behavior-y: none;
+    }
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    /* Inherited by all text: wrapped lines come out about equally long. Long reading (legal pages) sets its own. */
+    text-wrap: balance;
+  }
+
+  textarea {
+    text-wrap: wrap;
+  }
+
+  *,
+  ::before,
+  ::after {
+    @apply border-border;
+  }
+
+  /* -2% on every element, not just the body: inherited letter-spacing is the parent's pixel value, so a big
+     heading would get body text's 0.32px. Controls are listed because the reset makes them inherit. */
+  *,
+  ::before,
+  ::after,
+  button,
+  input,
+  select,
+  textarea {
+    letter-spacing: var(--tracking-brand);
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-foreground;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Collapsible panel: animates height via grid rows. Toggle with data-open.
+ * ------------------------------------------------------------------------- */
+
+@utility collapse-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s var(--ease-out);
+
+  &[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+
+  & > * {
+    overflow: hidden;
+  }
+}
+
+/* Subtle 1px edge on images and previews so they hold their shape on any background */
+@utility image-outline {
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+
+  :where(.dark) & {
+    outline-color: oklch(1 0 0 / 0.1);
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * The look: plain and border-based. Edges are real 1px borders. The only
+ * shadows are soft outer ones: `shadow-xs` under buttons and cards,
+ * `shadow-md` under anything that floats. No inset shadows, no gradients.
+ * ------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------------------------------
+ * Landing theme
+ * ------------------------------------------------------------------------- */
+
+/* Library pages: the page column runs on to the window's right edge, and its content stops at the page width.
+   `--bleed` is that extra space. */
+@utility bleed-column {
+  --bleed: max(0px, (100vw - var(--container-page)) / 2);
+}
+
+@utility text-brand {
+  color: var(--premium);
+  background: var(--brand-gradient);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  @media (forced-colors: active) {
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* The page's own bar (components/ui/scrollbar.tsx) stands in for this one. Touch keeps its native bar. */
+@utility scrollbar-none {
+  @media (pointer: fine) {
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+/* No default scrollbars anywhere: the window uses the site's own bar, and any
+   panel that scrolls gets a slim, quiet thumb without a track. */
+@layer base {
+  html {
+    @apply scrollbar-none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  /* The clear border leaves a 4px thumb in an 8px lane. */
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background: var(--color-border) padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-border-strong);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-border) transparent;
+    }
+  }
+}
+
+/* Thin scrollbar in the same quiet neutral, for scrollable panels like the command menu. */
+@utility scrollbar-slim {
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+    margin-block: 10px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 9999px;
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+}
+
+/*
+ * Anything that scales when pressed keeps its own compositor layer, so the
+ * text is scaled as one smooth image instead of being redrawn at each size
+ * (the redraw makes the label visibly snap when the press settles).
+ */
+@layer base {
+  [class*="active:scale-"] {
+    will-change: transform;
+  }
+}
+
+/* The ball beside the current item in the sidebar. */
+.nav-ball {
+  border-radius: 50%;
+  background: var(--color-blue-500);
+}
+
+/* The library sidebar's two layers. The one leaving goes at once, all together;
+   the one arriving follows piece by piece, top to bottom. Transitions, so a quick
+   second click turns everything around from where it is. */
+.side-open,
+.side-rail {
+  --side-out: 130ms;
+
+  & > * {
+    transition:
+      opacity 180ms var(--ease-out-cubic) var(--side-delay, 0ms),
+      translate 240ms var(--ease-out-cubic) var(--side-delay, 0ms);
+  }
+  & > :nth-child(2) {
+    --side-delay: 30ms;
+  }
+  & > :nth-child(3) {
+    --side-delay: 50ms;
+  }
+  & > :nth-child(4) {
+    --side-delay: 70ms;
+  }
+  & > :nth-child(n + 5) {
+    --side-delay: 90ms;
+  }
+}
+
+[data-sidebar="rail"] .side-open,
+:root:not([data-sidebar="rail"]) .side-rail {
+  visibility: hidden;
+  transition: visibility 0s var(--side-out);
+
+  & > * {
+    opacity: 0;
+    transition-duration: var(--side-out);
+    transition-delay: 0ms;
+  }
+}
+[data-sidebar="rail"] .side-open > * {
+  translate: -12px 0;
+}
+:root:not([data-sidebar="rail"]) .side-rail > * {
+  translate: 8px 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .side-open > *,
+  .side-rail > * {
+    translate: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Cursor and selection. The site behaves like an app, not a document:
+ *  - the arrow everywhere by default (text stays selectable, the cursor just
+ *    doesn't turn into an I-beam over headings, labels, prices and cards)
+ *  - the text cursor only where you type, or in long-form reading
+ *    (`.reading`, used on the legal pages)
+ *  - controls can't be selected, so fast clicks never highlight their labels
+ * ------------------------------------------------------------------------- */
+@layer base {
+  body {
+    cursor: default;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"],
+  .reading {
+    cursor: text;
+  }
+
+  .reading a {
+    cursor: pointer;
+  }
+
+  button,
+  [role="button"],
+  [role="tab"],
+  [role="option"],
+  kbd,
+  header a,
+  nav a {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Native <dialog> that opens with the `open` cue and closes with `close`. */
+@utility motion-dialog {
+  /* Opacity only: the dialog holds text, and text is never scaled. */
+  opacity: 0;
+  transition-property: opacity, overlay, display;
+  transition-duration: var(--duration-close);
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+
+  &[open] {
+    opacity: 1;
+    transition-duration: var(--duration-open);
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  &::backdrop {
+    opacity: 0;
+    transition-property: opacity, overlay, display;
+    transition-duration: var(--duration-close);
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+    transition-duration: var(--duration-open);
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Illustrations: neutral surroundings for the line drawings. One colour
+ * (--c) marks the focal piece; everything else comes from these.
+ * ------------------------------------------------------------------------- */
+
+:root {
+  --il-paper: var(--color-white);
+  --il-line: var(--border-strong);
+  --il-dash: var(--border-strong);
+  --il-bar: var(--border);
+  --il-bar-strong: var(--border-strong);
+}
+
+.dark {
+  --il-paper: var(--color-neutral-900);
+  --il-line: var(--color-neutral-700);
+  --il-dash: var(--color-neutral-700);
+  --il-bar: var(--color-neutral-800);
+  --il-bar-strong: var(--color-neutral-700);
+}
+
+/* Highlighted source in the block code panel: one HTML, light and dark colours as variables. */
+.code-block {
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+
+  & pre {
+    width: max-content;
+    min-width: 100%;
+    padding: 1rem;
+    font-family: var(--font-mono);
+  }
+  & span {
+    color: var(--shiki-light);
+  }
+  .dark & span {
+    color: var(--shiki-dark);
+  }
+}
